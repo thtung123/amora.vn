@@ -3,7 +3,7 @@
 Shop mẫu bán **file kỹ thuật số** và **tài khoản game bạn có quyền phân phối**. Giao diện responsive lấy cảm hứng từ bố cục SHOP DHIEU (không sao chép thương hiệu/đánh giá), API, SQLite, trang admin, quản lý kho, tìm kiếm sản phẩm, tra cứu đơn và QR VietQR.
 
 ## Chạy thử
-1. Cài Node.js 20+.
+1. Dùng Node.js 22.x (đã ghim phiên bản trong `package.json` và `.node-version`).
 2. Giải nén, mở Terminal tại thư mục dự án.
 3. Chạy `npm install`.
 4. Sao chép `.env.example` thành `.env`, đổi `JWT_SECRET`, `ADMIN_PASSWORD`.
@@ -26,9 +26,15 @@ Body JSON: `{"orderId":"...","amount":29000,"transactionId":"bank-tx-id","status
 Chỉ cấu hình webhook từ nhà cung cấp thanh toán đáng tin cậy, xác minh chữ ký/IP và đối soát giao dịch theo hướng dẫn nhà cung cấp trước khi dùng thật. Không cho khách gọi endpoint này hoặc tự bấm xác nhận thanh toán.
 
 ## Đưa lên shop.amora.vn
-Deploy Node.js app lên máy chủ/hosting hỗ trợ Node 20 và SQLite persistent storage; trỏ DNS `shop.amora.vn` về hosting; bật HTTPS; đặt biến môi trường trong dashboard hosting. Không dùng hosting tĩnh chỉ chạy HTML vì backend cần chạy liên tục.
+Deploy Node.js app lên máy chủ/hosting hỗ trợ Node.js 22.x và SQLite persistent storage; trỏ DNS `shop.amora.vn` về hosting; bật HTTPS; đặt biến môi trường trong dashboard hosting. Không dùng hosting tĩnh chỉ chạy HTML vì backend cần chạy liên tục.
 
 ## Lưu ý
 - Đây là bộ mã nguồn khởi đầu, chưa được kết nối ngân hàng/cổng thanh toán cụ thể.
 - Không tải lên hoặc bán tài khoản/file không thuộc quyền sở hữu hoặc quyền phân phối của bạn.
 - Đổi mật khẩu admin mẫu trước khi public. Bật sao lưu định kỳ và kiểm tra chính sách của nhà cung cấp hosting/thanh toán.
+
+
+## Khắc phục Render build lỗi better-sqlite3
+- Dự án đã ghim Node.js ở phiên bản `22.x` để tránh Render tự chọn Node.js 26.
+- Sau khi cập nhật mã nguồn lên GitHub, vào Render và chọn **Manual Deploy → Clear build cache & deploy** (nếu giao diện có lựa chọn này) để cài lại dependency theo Node.js 22.
+- Nếu vẫn lỗi, kiểm tra log build mới; không xóa thư mục `data/` hoặc `uploads/` vì có thể mất dữ liệu shop.
